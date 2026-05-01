@@ -17,5 +17,10 @@ const paymentStatus = {
   CANCELLED: "cancelled",
   REFUNDED: "refunded",
 };
+const actionEnum = {
+  CREATE: "create",
+  UPDATE: "update",
+  DELETE: "delete",
+};
 
-module.exports = { statusEnum, paymentMethods, paymentStatus };
+module.exports = { statusEnum, paymentMethods, paymentStatus, actionEnum };
