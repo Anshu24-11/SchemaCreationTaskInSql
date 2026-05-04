@@ -9,7 +9,7 @@ module.exports = new EntitySchema({
     id: { type: Number, primary: true, generated: true },
     total: { type: Number, nullable: false },
     createdAt: { type: "timestamp", createDate: true },
-    updatedAr: { type: "timestamp", updateDate: true },
+    updatedAt: { type: "timestamp", updateDate: true },
     status: {
       type: "enum",
       enum: Object.values(statusEnum),
@@ -20,7 +20,7 @@ module.exports = new EntitySchema({
     customer: {
       type: "many-to-one",
       target: "Customer",
-      joinColumn: { name: "customer_id" },
+      joinColumn: { name: "customerId" },
       nullable: false,
     },
     items: {
@@ -29,10 +29,15 @@ module.exports = new EntitySchema({
       inverseSide: "order",
       cascade: true,
     },
+    payment: {
+      type: "one-to-many",
+      target: "Payment",
+      inverseSide: "order",
+    },
   },
   indices: [
     {
-      name: "idx_order_customer",
+      name: "idxOrderCustomer",
       columns: ["customer"],
     },
   ],

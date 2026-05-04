@@ -19,20 +19,20 @@ module.exports = new EntitySchema({
     },
     amount: { type: Number, nullable: false },
     createdAt: { type: "timestamp", createDate: true },
-    updatedAr: { type: "timestamp", updateDate: true },
+    updatedAt: { type: "timestamp", updateDate: true },
   },
   relations: {
     order: {
       type: "many-to-one",
       target: "Order",
-      joinColumn: { name: "order_id" },
+      joinColumn: { name: "orderId" },
       nullable: false,
     },
   },
 
   indices: [
     {
-      name: "idx_payment_order",
+      name: "idxPaymentOrder",
       columns: ["order"],
     },
   ],

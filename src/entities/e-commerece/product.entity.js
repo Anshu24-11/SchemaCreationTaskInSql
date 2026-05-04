@@ -8,28 +8,35 @@ module.exports = new EntitySchema({
     id: { type: Number, primary: true, generated: true },
     price: { type: Number, nullable: false },
     name: { type: String, nullable: false },
+    createdAt: { type: "timestamp", createDate: true },
+    updatedAt: { type: "timestamp", updateDate: true },
   },
   relations: {
     category: {
       type: "many-to-one",
       target: "Category",
-      joinColumn: { name: "category_id" },
+      joinColumn: { name: "categoryId" },
       nullable: false,
     },
     subCategory: {
       type: "many-to-one",
       target: "SubCategory",
-      joinColumn: { name: "subCategory_id" },
+      joinColumn: { name: "subCategoryId" },
       nullable: true,
+    },
+    orderItem: {
+      type: "one-to-many",
+      target: "OrderItem",
+      inverseSide: "product",
     },
   },
   indices: [
     {
-      name: "idx_category",
+      name: "idxCategory",
       columns: ["category"],
     },
     {
-      name: "idx_subcategory",
+      name: "idxSubcategory",
       columns: ["subCategory"],
     },
   ],
