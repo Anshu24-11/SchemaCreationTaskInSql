@@ -2,24 +2,28 @@ const { EntitySchema } = require("typeorm");
 
 module.exports = new EntitySchema({
   name: "Borrow",
-  tableName: "borrow",
+  tableName: "borrows",
 
   columns: {
     id: { type: Number, primary: true, generated: true },
 
-    startDate: {
+    borrowedAt: {
       type: "timestamp",
       default: () => "CURRENT_TIMESTAMP",
     },
 
-    endDate: {
+    returnedAt: {
       type: "timestamp",
       nullable: true,
     },
+    createdAt: {
+      type: "timestamp",
+      createDate: true,
+    },
 
-    isActive: {
-      type: Boolean,
-      default: true,
+    updatedAt: {
+      type: "timestamp",
+      updateDate: true,
     },
   },
 
@@ -27,30 +31,31 @@ module.exports = new EntitySchema({
     member: {
       type: "many-to-one",
       target: "Member",
-      joinColumn: { name: "member_id" },
+      joinColumn: { name: "memberId" },
       nullable: false,
     },
 
     book: {
       type: "many-to-one",
       target: "Book",
-      joinColumn: { name: "book_id" },
+      joinColumn: { name: "bookId" },
+      nullable: false,
+    },
+    bookCopy: {
+      type: "many-to-one",
+      target: "BookCopy",
+      joinColumn: { name: "bookCopyId" },
       nullable: false,
     },
   },
 
   indices: [
     {
-      name: "unique_active_borrow",
-      columns: ["member", "book", "isActive"],
-      unique: true,
-    },
-    {
-      name: "idx_member",
+      name: "idxMember",
       columns: ["member"],
     },
     {
-      name: "idx_book",
+      name: "idxBook",
       columns: ["book"],
     },
   ],

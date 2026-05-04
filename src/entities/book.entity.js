@@ -13,7 +13,21 @@ module.exports = new EntitySchema({
     title: {
       type: String,
       nullable: false,
+    },
+    isbn: {
+      type: String,
+      length: 20,
       unique: true,
+      nullable: false,
+    },
+    createdAt: {
+      type: "timestamp",
+      createDate: true,
+    },
+
+    updatedAt: {
+      type: "timestamp",
+      updateDate: true,
     },
   },
 
@@ -21,20 +35,30 @@ module.exports = new EntitySchema({
     authors: {
       type: "many-to-many",
       target: "Author",
-
+      cascade: ["insert"],
       joinTable: {
-        name: "book_authors",
+        name: "bookAuthors",
 
         joinColumn: {
-          name: "book_id",
+          name: "bookId",
           referencedColumnName: "id",
         },
 
         inverseJoinColumn: {
-          name: "author_id",
+          name: "authorId",
           referencedColumnName: "id",
         },
       },
+    },
+    borrows: {
+      type: "one-to-many",
+      target: "Borrow",
+      inverseSide: "book",
+    },
+    bookCopies: {
+      type: "one-to-many",
+      target: "BookCopy",
+      inverseSide: "book",
     },
   },
 });

@@ -13,7 +13,15 @@ module.exports = new EntitySchema({
     name: {
       type: String,
       nullable: false,
-      unique: true,
+    },
+    createdAt: {
+      type: "timestamp",
+      createDate: true,
+    },
+
+    updatedAt: {
+      type: "timestamp",
+      updateDate: true,
     },
   },
 
