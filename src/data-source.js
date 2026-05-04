@@ -8,7 +8,7 @@ const AppDataSource = new DataSource({
   password: "",
   database: "schema_task",
 
-  entities: ["src/entities/*.js"],
+  entities: ["src/entities/e-commerece/*.js"],
   synchronize: true,
 });
 
