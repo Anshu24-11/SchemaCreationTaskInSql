@@ -2,7 +2,7 @@ const { EntitySchema } = require("typeorm");
 
 module.exports = new EntitySchema({
   name: "RolePermission",
-  tableName: "role_permissions",
+  tableName: "rolePermissions",
 
   columns: {
     id: { type: Number, primary: true, generated: true },
@@ -17,7 +17,7 @@ module.exports = new EntitySchema({
     role: {
       type: "many-to-one",
       target: "Role",
-      joinColumn: { name: "role_id" },
+      joinColumn: { name: "roleId" },
       nullable: false,
       onDelete: "CASCADE",
     },

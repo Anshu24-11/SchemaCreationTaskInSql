@@ -12,12 +12,12 @@ module.exports = new EntitySchema({
       nullable: false,
     },
 
-    created_at: {
+    createdAt: {
       type: "timestamp",
       createDate: true,
     },
 
-    updated_at: {
+    updatedAt: {
       type: "timestamp",
       updateDate: true,
     },
@@ -27,7 +27,7 @@ module.exports = new EntitySchema({
     tenant: {
       type: "many-to-one",
       target: "Tenant",
-      joinColumn: { name: "tenant_id" },
+      joinColumn: { name: "tenantId" },
       nullable: false,
       onDelete: "CASCADE",
     },
@@ -38,11 +38,17 @@ module.exports = new EntitySchema({
       inverseSide: "role",
       cascade: true,
     },
+
+    userTenants: {
+      type: "one-to-many",
+      target: "UserTenant",
+      inverseSide: "role",
+    },
   },
 
   indices: [
     {
-      name: "unique_role_per_tenant",
+      name: "uniqueRolePerTenant",
       columns: ["name", "tenant"],
       unique: true,
     },

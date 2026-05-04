@@ -2,7 +2,7 @@ const { EntitySchema } = require("typeorm");
 
 module.exports = new EntitySchema({
   name: "UserTenant",
-  tableName: "user_tenants",
+  tableName: "userTenants",
 
   columns: {
     id: {
@@ -11,12 +11,12 @@ module.exports = new EntitySchema({
       generated: true,
     },
 
-    created_at: {
+    createdAt: {
       type: "timestamp",
       createDate: true,
     },
 
-    updated_at: {
+    updatedAt: {
       type: "timestamp",
       updateDate: true,
     },
@@ -26,7 +26,7 @@ module.exports = new EntitySchema({
     user: {
       type: "many-to-one",
       target: "User",
-      joinColumn: { name: "user_id" },
+      joinColumn: { name: "userId" },
       nullable: false,
       onDelete: "CASCADE",
     },
@@ -34,7 +34,7 @@ module.exports = new EntitySchema({
     tenant: {
       type: "many-to-one",
       target: "Tenant",
-      joinColumn: { name: "tenant_id" },
+      joinColumn: { name: "tenantId" },
       nullable: false,
       onDelete: "CASCADE",
     },
@@ -42,7 +42,7 @@ module.exports = new EntitySchema({
     role: {
       type: "many-to-one",
       target: "Role",
-      joinColumn: { name: "role_id" },
+      joinColumn: { name: "roleId" },
       nullable: false,
       onDelete: "CASCADE",
     },
@@ -50,21 +50,25 @@ module.exports = new EntitySchema({
     team: {
       type: "many-to-one",
       target: "Team",
-      joinColumn: { name: "team_id" },
-      nullable: true, // optional field
+      joinColumn: { name: "teamId" },
+      nullable: true,
       onDelete: "SET NULL",
     },
   },
 
   indices: [
     {
-      name: "unique_user_tenant",
+      name: "uniqueUserTenant",
       columns: ["user", "tenant"],
       unique: true,
     },
     {
-      name: "idx_team_tenant",
+      name: "idxTeamTenant",
       columns: ["team", "tenant"],
+    },
+    {
+      name: "idxRole",
+      columns: ["role"],
     },
   ],
 });

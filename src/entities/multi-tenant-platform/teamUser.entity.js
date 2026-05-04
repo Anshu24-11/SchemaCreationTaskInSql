@@ -2,14 +2,14 @@ const { EntitySchema } = require("typeorm");
 
 module.exports = new EntitySchema({
   name: "TeamUser",
-  tableName: "team_users",
+  tableName: "teamUsers",
 
   columns: {
-    user_id: {
+    userId: {
       type: Number,
       primary: true,
     },
-    team_id: {
+    teamId: {
       type: Number,
       primary: true,
     },
@@ -19,7 +19,7 @@ module.exports = new EntitySchema({
     user: {
       type: "many-to-one",
       target: "User",
-      joinColumn: { name: "user_id" },
+      joinColumn: { name: "userId" },
       nullable: false,
       onDelete: "CASCADE",
     },
@@ -27,7 +27,7 @@ module.exports = new EntitySchema({
     team: {
       type: "many-to-one",
       target: "Team",
-      joinColumn: { name: "team_id" },
+      joinColumn: { name: "teamId" },
       nullable: false,
       onDelete: "CASCADE",
     },

@@ -22,14 +22,31 @@ module.exports = new EntitySchema({
       unique: true,
     },
 
-    created_at: {
+    createdAt: {
       type: "timestamp",
       createDate: true,
     },
 
-    updated_at: {
+    updatedAt: {
       type: "timestamp",
       updateDate: true,
+    },
+  },
+  relations: {
+    userTenant: {
+      type: "one-to-many",
+      target: "UserTenant",
+      inverseSide: "user",
+    },
+    teamUser: {
+      type: "one-to-many",
+      target: "TeamUser",
+      inverseSide: "user",
+    },
+    auditLog: {
+      type: "one-to-many",
+      target: "AuditLog",
+      inverseSide: "user",
     },
   },
 });

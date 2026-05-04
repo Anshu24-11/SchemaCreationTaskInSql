@@ -12,8 +12,23 @@ module.exports = new EntitySchema({
     tenant: {
       type: "many-to-one",
       target: "Tenant",
-      joinColumn: { name: "tenant_id" },
+      joinColumn: { name: "tenantId" },
       nullable: false,
     },
+    userTenant: {
+      type: "one-to-many",
+      target: "UserTenant",
+      inverseSide: "team",
+    },
+    teamUser: {
+      type: "one-to-many",
+      target: "TeamUser",
+      inverseSide: "team",
+    },
   },
+  uniques: [
+    {
+      columns: ["tenant", "name"],
+    },
+  ],
 });

@@ -2,7 +2,7 @@ const { EntitySchema } = require("typeorm");
 const { actionEnum } = require("../../constant");
 module.exports = new EntitySchema({
   name: "AuditLog",
-  tableName: "audit_logs",
+  tableName: "auditLogs",
 
   columns: {
     id: {
@@ -22,7 +22,7 @@ module.exports = new EntitySchema({
       nullable: false,
     },
 
-    record_id: {
+    recordId: {
       type: Number,
       nullable: false,
     },
@@ -37,12 +37,12 @@ module.exports = new EntitySchema({
       nullable: true,
     },
 
-    created_at: {
+    createdAt: {
       type: "timestamp",
       createDate: true,
     },
 
-    updated_at: {
+    updatedAt: {
       type: "timestamp",
       updateDate: true,
     },
@@ -52,7 +52,7 @@ module.exports = new EntitySchema({
     tenant: {
       type: "many-to-one",
       target: "Tenant",
-      joinColumn: { name: "tenant_id" },
+      joinColumn: { name: "tenantId" },
       nullable: false,
       onDelete: "CASCADE",
     },
@@ -60,7 +60,7 @@ module.exports = new EntitySchema({
     user: {
       type: "many-to-one",
       target: "User",
-      joinColumn: { name: "user_id" },
+      joinColumn: { name: "userId" },
       nullable: true,
       onDelete: "SET NULL",
     },
@@ -68,16 +68,20 @@ module.exports = new EntitySchema({
 
   indices: [
     {
-      name: "idx_tenant",
+      name: "idxTenant",
       columns: ["tenant"],
     },
     {
-      name: "idx_user",
+      name: "idxUser",
       columns: ["user"],
     },
     {
-      name: "idx_entity_record",
-      columns: ["entity", "record_id"],
+      name: "idxEntityRecord",
+      columns: ["entity", "recordId"],
+    },
+    {
+      name: "idxCreatedAt",
+      columns: ["createdAt"],
     },
   ],
 });
